@@ -638,6 +638,12 @@ def load_pairs(game, package):
         with open(path) as f:
             for ln in f:
                 if ln.strip() and not ln.startswith('#'): v, p = ln.split(); pairs[v].add(p)
+    # Extra pairs the game's own tables miss (pipelines that fail to link with "Fragment input(s) ... not written by vertex shader"): extra_pairs/<DM_GAME>.tsv beside this script, one 'vertex pixel' per line
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_pairs', (os.environ.get('DM_GAME') or '') + '.tsv')
+    if os.path.isfile(extra):
+        with open(extra) as f:
+            for ln in f:
+                if ln.strip() and not ln.startswith('#'): v, p = ln.split()[:2]; pairs[v].add(p)
     return pairs
 
 PAIRS = load_pairs(GAME, dm_dir)
